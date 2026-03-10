@@ -1,0 +1,368 @@
+body {
+    background-color: #1d2125;
+    color: #b6c2cf;
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #282e33;
+    border-bottom: 1px solid #42484f;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-svg {
+    width: 150px;
+}
+
+.logo-svg text {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    fill: #b6c2cf;
+    text-anchor: middle;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-controls button {
+    background-color: #454c54;
+    color: #b6c2cf;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.header-controls button:hover {
+    background-color: #5d6770;
+}
+
+.header-controls button.lang-active,
+#login-button {
+    background-color: #4a90e2; 
+    color: white;
+    border-color: #4a90e2;
+}
+
+.header-controls button.lang-active:hover,
+#login-button:hover {
+    background-color: #357adb;
+}
+
+.board-container {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    padding: 20px;
+    gap: 20px;
+}
+
+.note-list {
+    flex-shrink: 0;
+    width: 320px;
+    background-color: #101214;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+}
+
+.list-title {
+    padding: 12px 15px;
+    margin: 0;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.cards-container {
+    padding: 0 10px 10px 10px;
+    min-height: 20px;
+}
+
+.new-note-form {
+    display: none;
+    padding: 0 10px 10px 10px;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.add-note-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: #8a98a8;
+    padding: 12px;
+    margin: 5px 10px 10px 10px;
+    border-radius: 5px;
+    text-align: left;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.add-note-btn:hover {
+    background-color: #282e33;
+}
+
+.note-list.is-creating .new-note-form {
+    display: flex;
+}
+
+.note-list.is-creating .add-note-btn {
+    display: none;
+}
+
+.new-note-form input, .new-note-form textarea {
+    background-color: #282e33;
+    border: 1px solid #42484f;
+    color: #b6c2cf;
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.new-note-form input::placeholder,
+.new-note-form textarea::placeholder {
+    color: #8a98a8;
+}
+
+.new-note-form input:focus,
+.new-note-form textarea:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+.new-note-form textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.new-note-form button {
+    padding: 10px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.new-note-form button#button {
+    background-color: #28a745;
+    flex-grow: 1;
+}
+.new-note-form button#button:hover {
+    background-color: #218838;
+}
+
+.cancel-btn {
+    background-color: #454c54;
+}
+.cancel-btn:hover {
+    background-color: #5d6770;
+}
+
+.note-card {
+    background-color: #282e33;
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin-top: 10px;
+    border: 1px solid #42484f;
+    cursor: grab;
+    transition: background-color 0.2s ease;
+}
+
+.note-card:hover {
+    background-color: #3a424a;
+}
+
+.note-card.dragging {
+    opacity: 0.7;
+    transform: rotate(3deg);
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.note-card h3 {
+    flex-grow: 1;
+    margin: 0;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #b6c2cf;
+    word-break: break-word;
+}
+
+.note-card p {
+    margin: 0;
+    color: #8a98a8;
+    font-size: 0.9em;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.delete-btn, .edit-btn {
+    background-color: transparent;
+    color: #8a98a8;
+    border: none;
+    padding: 4px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-left: 5px;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #e94e77;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1050;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: #282e33;
+    color: #b6c2cf;
+    border: 1px solid #42484f;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    max-width: 550px;
+    width: 90%;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.8em;
+    color: #8a98a8;
+    cursor: pointer;
+    line-height: 1;
+}
+.modal-close:hover {
+    color: #b6c2cf;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #b6c2cf;
+}
+
+.modal-content p {
+    color: #b6c2cf;
+    overflow-wrap: break-word;
+}
+
+.modal-content h2.is-editing,
+.modal-content p.is-editing {
+    background-color: #1d2125;
+    border: 1px solid #4a90e2;
+    border-radius: 5px;
+    padding: 10px;
+    outline: none;
+}
+
+.modal-content h2.is-editing:focus,
+.modal-content p.is-editing:focus {
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+#modal-edit-button {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-top: 15px;
+}
+#modal-edit-button:hover {
+    background-color: #357adb;
+}
+
+.login-prompt {
+    text-align: center;
+    padding: 40px;
+    background-color: #282e33;
+    border-radius: 8px;
+    max-width: 450px;
+}
+.login-prompt h2 {
+    color: #b6c2cf;
+    margin-top: 0;
+}
+.login-prompt p {
+    color: #8a98a8;
+    font-size: 1em;
+}
