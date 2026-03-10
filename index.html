@@ -66,17 +66,10 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.10.0/firebase-app.js";
+        import { firebaseConfig } from "./js/config.js";
         import { getFirestore, collection, addDoc, onSnapshot, doc, deleteDoc, updateDoc, query, orderBy, serverTimestamp, where } from "https://www.gstatic.com/firebasejs/9.10.0/firebase-firestore.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.10.0/firebase-auth.js";
         
-        const firebaseConfig = {
-            apiKey: "AIzaSyDP9uRrqzhEXtcxJmEs-QE2LJXQiJldj48",
-            authDomain: "save-note-f1bb5.firebaseapp.com",
-            projectId: "save-note-f1bb5",
-            storageBucket: "save-note-f1bb5.firebasestorage.app",
-            messagingSenderId: "319349832411",
-            appId: "1:319349832411:web:730b7e47866be00088eafe"
-        };
         
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
